@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConcursoBrasil - Encontre seu Concurso Público</title>
+    <meta name="description"
+        content="Busque concursos públicos abertos e previstos por área de atuação. Encontre vagas, salários, datas e editais.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                </span>
+                <span class="logo-text">Concurso<span class="logo-accent">Brasil</span></span>
+            </a>
+            <nav class="nav">
+                <a href="#buscar" class="nav-link">Buscar</a>
+                <a href="#areas" class="nav-link">Áreas</a>
+                <a href="#sobre" class="nav-link">Sobre</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <section class="hero" id="buscar">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Encontre o <span class="gradient-text">Concurso Público</span> ideal para você
+            </h1>
+            <p class="hero-subtitle">
+                Pesquise por área de atuação e descubra concursos abertos e previstos em todo o Brasil.
+                Salários, datas, locais e links para editais em um só lugar.
+            </p>
+
+
+            <div class="search-container">
+                <div class="search-box" id="searchBox">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" class="search-input"
+                        placeholder="Digite a área desejada (ex: TI, Saúde, Direito, Educação...)" autocomplete="off">
+                    <button class="search-btn" id="searchBtn">Buscar</button>
+                </div>
+
+                <div class="suggestions" id="suggestions"></div>
+            </div>
+
+
+            <div class="popular-tags">
+                <span class="tags-label">Populares:</span>
+                <button class="tag" data-area="Tecnologia da Informação">TI</button>
+                <button class="tag" data-area="Direito e Legislativo">Direito</button>
+                <button class="tag" data-area="Saúde">Saúde</button>
+                <button class="tag" data-area="Educação">Educação</button>
+                <button class="tag" data-area="Administração">Administração</button>
+                <button class="tag" data-area="Engenharia">Engenharia</button>
+                <button class="tag" data-area="Segurança Pública">Segurança</button>
+                <button class="tag" data-area="Contabilidade e Fiscal">Fiscal</button>
+                <button class="tag" data-area="Serviço Social">Serviço Social</button>
+                <button class="tag" data-area="Militar">Militar</button>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-card">
+                <span class="stat-number" data-count="47">0</span>
+                <span class="stat-label">Concursos Abertos</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-count="12580">0</span>
+                <span class="stat-label">Vagas Disponíveis</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-count="23">0</span>
+                <span class="stat-label">Estados Cobertos</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-count="15">0</span>
+                <span class="stat-label">Áreas de Atuação</span>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="results-section" id="results">
+        <div class="results-container">
+
+            <div class="results-header" id="resultsHeader" style="display:none;">
+                <h2 class="results-title" id="resultsTitle"></h2>
+
+                <div class="results-controls">
+                    <div class="results-filters">
+                        <button class="filter-btn active" data-filter="todos">Todos</button>
+                        <button class="filter-btn" data-filter="Inscrições abertas">Inscrições Abertas</button>
+                        <button class="filter-btn" data-filter="Edital em breve">Edital em Breve</button>
+                        <button class="filter-btn" data-filter="Inscrições encerradas">Encerradas</button>
+                        <button class="filter-btn" data-filter="Sem previsão">Sem Previsão</button>
+                    </div>
+
+                    <div class="results-selects" style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
+                        <select id="regiaoFilter" class="filter-select">
+                            <option value="todos">Todas as Regiões</option>
+                            <option value="Norte">Norte</option>
+                            <option value="Nordeste">Nordeste</option>
+                            <option value="Centro-Oeste">Centro-Oeste</option>
+                            <option value="Sudeste">Sudeste</option>
+                            <option value="Sul">Sul</option>
+                        </select>
+
+                        <select id="ufFilter" class="filter-select">
+                            <option value="todos">Todos os Estados</option>
+                            <option value="Nacional">Nacional</option>
+                            <option value="AC">AC</option>
+                            <option value="AL">AL</option>
+                            <option value="AP">AP</option>
+                            <option value="AM">AM</option>
+                            <option value="BA">BA</option>
+                            <option value="CE">CE</option>
+                            <option value="DF">DF</option>
+                            <option value="ES">ES</option>
+                            <option value="GO">GO</option>
+                            <option value="MA">MA</option>
+                            <option value="MT">MT</option>
+                            <option value="MS">MS</option>
+                            <option value="MG">MG</option>
+                            <option value="PA">PA</option>
+                            <option value="PB">PB</option>
+                            <option value="PR">PR</option>
+                            <option value="PE">PE</option>
+                            <option value="PI">PI</option>
+                            <option value="RJ">RJ</option>
+                            <option value="RN">RN</option>
+                            <option value="RS">RS</option>
+                            <option value="RO">RO</option>
+                            <option value="RR">RR</option>
+                            <option value="SC">SC</option>
+                            <option value="SP">SP</option>
+                            <option value="SE">SE</option>
+                            <option value="TO">TO</option>
+                        </select>
+
+                        <select id="sortFilter" class="filter-select">
+                            <option value="default">Ordenação Padrão</option>
+                            <option value="salario-desc">Maior Salário</option>
+                            <option value="salario-asc">Menor Salário</option>
+                            <option value="vagas-desc">Mais Vagas</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loadingState" style="text-align: center; padding: 60px 20px;">
+                <div
+                    style="width: 40px; height: 40px; border: 4px solid var(--border-subtle); border-top-color: var(--accent-blue); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;">
+                </div>
+                <h3 style="color: var(--text-primary);">Buscando os melhores concursos...</h3>
+                <p style="color: var(--text-muted); margin-top: 8px;">Conectando com bases em tempo real</p>
+                <style>
+                    @keyframes spin {
+                        100% {
+                            transform: rotate(360deg);
+                        }
+                    }
+                </style>
+            </div>
+
+
+            <div class="results-grid" id="resultsGrid" style="display: none;">
+
+            </div>
+
+            <div class="pagination-container" id="paginationContainer" style="display: none;">
+
+            </div>
+
+
+            <div class="no-results" id="noResults" style="display:none;">
+                <span class="no-results-icon">😕</span>
+                <h3>Nenhum concurso encontrado</h3>
+                <p>Tente buscar por outra área ou utilize as tags populares acima.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="areas-section" id="areas">
+        <div class="areas-container">
+            <h2 class="section-title">Explore por <span class="gradient-text">Área de Atuação</span></h2>
+            <p class="section-subtitle">Clique em uma área para ver os concursos disponíveis</p>
+            <div class="areas-grid" id="areasGrid"></div>
+        </div>
+    </section>
+
+    <section class="about-section" id="sobre">
+        <div class="about-container">
+            <div class="about-card">
+                <div class="about-icon">📋</div>
+                <h3>Dados Atualizados</h3>
+                <p>Informações de concursos verificadas e atualizadas regularmente de fontes oficiais.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">🎯</div>
+                <h3>Busca Inteligente</h3>
+                <p>Encontre concursos por área de atuação, cargo ou órgão de forma rápida e precisa.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">🔔</div>
+                <h3>Não Perca Prazos</h3>
+                <p>Veja as datas de inscrição e provas para se programar com antecedência.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>© 2026 ConcursoBrasil — Ferramenta de busca de concursos públicos</p>
+            <p class="footer-note">⚠️ Fontes: PCI Concursos e Estratégia Concursos. Sempre verifique o edital oficial
+                antes de se inscrever.</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-content" id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
